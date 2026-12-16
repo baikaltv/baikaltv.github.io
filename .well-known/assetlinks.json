@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "io.github.baikaltv.mobile",
+    "sha256_cert_fingerprints": ["3C:D5:28:5A:6C:88:E2:01:CE:52:17:8C:DA:F3:60:78:7A:0B:91:AD:D7:7A:7C:B9:1B:37:F5:80:39:02:A3:71"]
+  }
+}]
