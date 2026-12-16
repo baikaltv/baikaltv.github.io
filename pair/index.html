@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Подключить устройство · BaikalTV</title>
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+  .code { font: 700 2.4rem/1.2 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .12em;
+    color: var(--sun); text-align: center; margin: .4rem 0; word-break: keep-all; }
+  .btn.block { display: block; text-align: center; margin: 1rem 0 .6rem; padding: .9rem 1.2rem; font-size: 1.05rem; }
+</style>
+<script>
+  // The TV's QR leads here with ?c=CODE. The code is read once, validated, and the address is wiped so it does not stay in history.
+  (function () {
+    var raw = (new URLSearchParams(location.search).get('c') || '').toUpperCase().replace(/\s+/g, '');
+    window.__pair = /^[23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{8}$/.test(raw) ? raw : null;
+    if (location.search || location.hash) history.replaceState(null, '', location.pathname);
+  })();
+</script>
+</head>
+<body>
+<main>
+  <header><a href="/" aria-label="BaikalTV, на главную"><img src="/assets/logo.svg" alt="baikaltv" width="173" height="36"></a></header>
+
+  <section id="ok" hidden>
+    <h1>Подключить устройство</h1>
+    <p>Код подключения телевизора:</p>
+    <div class="card"><p class="code" id="code"></p></div>
+    <a class="btn block" id="open" href="#">Открыть в приложении BaikalTV</a>
+    <p>Если приложение не открылось — откройте BaikalTV → Аккаунт → Подключить устройство и введите код.</p>
+    <!-- placeholder: no releases yet; point to the real APK/releases page once published -->
+    <p><a href="https://github.com/baikaltv/baikaltv.github.io/releases">Скачать приложение для телефона</a></p>
+  </section>
+
+  <section id="bad">
+    <h1>Ссылка неполная</h1>
+    <p>В ссылке нет кода подключения или он записан неверно. Откройте на телевизоре экран входа, чтобы увидеть
+      новый QR-код и код из восьми символов.</p>
+    <div class="card"><p>В приложении BaikalTV на телефоне: Аккаунт → Подключить устройство → введите код с экрана телевизора.</p></div>
+    <p><a href="https://github.com/baikaltv/baikaltv.github.io/releases">Скачать приложение для телефона</a></p>
+  </section>
+</main>
+<footer>BaikalTV · <a href="/privacy/">Конфиденциальность</a></footer>
+<script>
+  (function () {
+    var c = window.__pair;
+    if (!c) return;
+    document.getElementById('code').textContent = c.slice(0, 4) + ' ' + c.slice(4);   // text only, never markup
+    document.getElementById('open').href = 'baikaltv://pair?c=' + c;                   // c is validated [2-9A-Z]{8}
+    document.getElementById('ok').hidden = false;
+    document.getElementById('bad').hidden = true;
+  })();
+</script>
+</body>
+</html>
