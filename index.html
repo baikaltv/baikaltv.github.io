@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BaikalTV</title>
+<meta name="description" content="BaikalTV: фильмы и сериалы на телевизоре, проекторе и телефоне, с общим прогрессом просмотра для всей семьи.">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<script>
+  // A sign-in link that lands here instead of /auth/ (the project's Site URL set to the root): the tokens in the address are
+  // dropped unread, and the visitor goes to the page that says what happened.
+  (function () {
+    var h = location.hash;
+    if (/(^|[#&])(access_token|error|error_description)=/.test(h)) {
+      var m = /[#&]error_description=([^&]*)/.exec(h);
+      location.replace('/auth/' + (m ? '?error=' + m[1] : '?ok=1'));
+    }
+  })();
+</script>
+</head>
+<body>
+<main>
+  <header><a href="/" aria-label="BaikalTV, на главную"><img src="/assets/logo.svg" alt="baikaltv" width="173" height="36"></a></header>
+
+  <h1>Фильмы и сериалы дома: на проекторе, телевизоре и телефоне</h1>
+  <p>BaikalTV — приложение для Android TV и Android. Оно находит фильм или серию в нужной озвучке, запоминает,
+    где вы остановились, и продолжает с того же места на другом устройстве семьи.</p>
+
+  <div class="card">
+    <p><strong>Аккаунт семьи.</strong> Один вход — почтой или через Google — на всю семью: у каждого зрителя свой профиль,
+      языки и история. Телевизор входит без клавиатуры: покажет QR-код, телефон его подтвердит.</p>
+    <p><strong>Без сервера тоже работает.</strong> Аккаунт нужен только, чтобы продолжать на другом устройстве; без него
+      всё хранится на самом устройстве.</p>
+  </div>
+
+  <h2>Скачать</h2>
+  <p>Приложение ставится файлом APK, не из магазина. Сборки для телефона, телевизора на Google TV и проектора появятся
+    здесь. Обновления приложение находит само.</p>
+
+  <h2>Документы</h2>
+  <ul>
+    <li><a href="/privacy/">Политика конфиденциальности</a></li>
+  </ul>
+</main>
+<footer>BaikalTV · <a href="/privacy/">Конфиденциальность</a></footer>
+</body>
+</html>

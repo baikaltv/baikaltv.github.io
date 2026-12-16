@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Вход в BaikalTV</title>
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<script>
+  // Supabase sends the browser here after a confirmation link (this is the project's Site URL). The address may carry the
+  // tokens of a new session in its fragment (#access_token=...&refresh_token=...): this page does NOT use them. The session of a
+  // device is made in the app; the tokens are wiped from the address and the history at once, before anything else loads.
+  (function () {
+    var h = location.hash, q = location.search, err = null, ok = false;
+    var m = /[#&?]error_description=([^&]*)/.exec(h + '&' + q) || /[#&?]error=([^&]*)/.exec(h + '&' + q);
+    if (m) { try { err = decodeURIComponent(m[1].replace(/\+/g, ' ')); } catch (e) { err = m[1]; } }
+    else if (/[#&]access_token=/.test(h) || /[?&](ok|code)=/.test(q) || /[#&]type=(signup|email)/.test(h)) ok = true;
+    if (h || q) history.replaceState(null, '', location.pathname);
+    window.__auth = { ok: ok, err: err };
+  })();
+</script>
+</head>
+<body>
+<main>
+  <header><a href="/" aria-label="BaikalTV, на главную"><img src="/assets/logo.svg" alt="baikaltv" width="173" height="36"></a></header>
+
+  <section id="ok" hidden>
+    <p class="big" aria-hidden="true">✓</p>
+    <h1>Почта подтверждена</h1>
+    <p>Вернитесь в приложение BaikalTV и войдите с этой почтой и паролем. Эту вкладку можно закрыть.</p>
+  </section>
+
+  <section id="fail" hidden>
+    <h1>Ссылка не сработала</h1>
+    <p>Обычно так бывает, если ссылке из письма больше суток или по ней уже переходили. Почта при этом может быть уже
+      подтверждена: попробуйте войти в приложении. Если не пускает — в приложении на экране входа нажмите
+      «Отправить письмо ещё раз».</p>
+    <div class="card"><p>Ответ сервера: <span id="why"></span></p></div>
+  </section>
+
+  <section id="plain">
+    <h1>Вход в BaikalTV</h1>
+    <p>Эта страница открывается из письма подтверждения. Войти в аккаунт можно в самом приложении: почтой и паролем,
+      через Google или по QR-коду с телефона.</p>
+  </section>
+</main>
+<footer>BaikalTV · <a href="/privacy/">Конфиденциальность</a></footer>
+<script>
+  (function () {
+    var a = window.__auth || {};
+    if (a.err) {
+      document.getElementById('why').textContent = a.err;   // text only, never markup
+      document.getElementById('fail').hidden = false;
+      document.getElementById('plain').hidden = true;
+    } else if (a.ok) {
+      document.getElementById('ok').hidden = false;
+      document.getElementById('plain').hidden = true;
+    }
+  })();
+</script>
+</body>
+</html>
