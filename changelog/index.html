@@ -34,12 +34,14 @@
   .rel h2 { margin: 0; font-size: 1.4rem; line-height: 1.2; }
   .rel time, .build { font-size: .92rem; color: var(--muted); }
   .badge { background: var(--pill-bg); color: var(--pill-fg); font-size: .8rem; font-weight: 700; border-radius: 999px; padding: .1rem .65rem; }
-  .cat { margin-top: .9rem; }
-  .cat h3 { margin: 0 0 .25rem; font-size: .8rem; letter-spacing: .05em; text-transform: uppercase; color: var(--cc, var(--muted)); }
+  .rel > header { padding-bottom: .65rem; border-bottom: 1px solid var(--rule); }
+  .cat { margin-top: 1rem; }
+  .cat h3 { display: inline-flex; align-items: center; gap: .45rem; margin: 0 0 .3rem; font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: var(--cc, var(--muted)); }
+  .cat h3::before { content: ""; width: .55rem; height: .55rem; border-radius: 50%; background: var(--cc, var(--muted)); }
   .cat.add { --cc: var(--add); } .cat.chg { --cc: var(--chg); } .cat.fix { --cc: var(--fix); } .cat.del { --cc: var(--del); }
   .cat ul, .rel > ul { margin: 0; padding-left: 1.2rem; }
   .cat li::marker { color: var(--cc, var(--muted)); }
-  .rel li { margin: .25rem 0; color: var(--fg); }
+  .rel li { margin: .3rem 0; color: var(--fg); line-height: 1.5; }
   .rel p { margin: .6rem 0 0; }
   .none { color: var(--muted); }
   code { font: .92em ui-monospace, "SFMono-Regular", Consolas, monospace; background: var(--s2); border-radius: 5px; padding: .05em .35em; }
@@ -55,6 +57,7 @@
   <p class="note">Версии с пометкой «тестовая» ещё проверяются: их получают только те, кто включил «Получать тестовые версии» в настройках обновлений.</p>
 
   <div id="releases">
+    <article class="rel rc" id="v1.2.2-build114" data-kind="rc" data-version="1.2.2" data-code="114" data-codes="114" data-date="2026-12-20"><header><h2>1.2.2</h2> <span class="badge">тестовая</span> <span class="build">сборка 114</span> <time datetime="2026-12-20">20 декабря 2026</time></header><section class="cat chg"><h3>Изменено</h3><ul><li>пульт на телефоне показывает постер того, что играет на ТВ — в карточке «Играет» и в полоске над нижней панелью (раньше там была серая плашка).</li><li>«Что нового» читается проще: у тестовой версии только то, что появилось после прошлой тестовой; в окне обновления категории подписаны, ссылка «Все изменения на сайте» нажимается, а длинные пункты переносятся под текстом. Страница «Все изменения» и описание выпуска оформлены аккуратнее.</li></ul></section></article>
     <article class="rel rc" id="v1.2.1-build113" data-kind="rc" data-version="1.2.1" data-code="113" data-codes="113" data-date="2026-12-20"><header><h2>1.2.1</h2> <span class="badge">тестовая</span> <span class="build">сборка 113</span> <time datetime="2026-12-20">20 декабря 2026</time></header><ul><li>«Отправить журнал» в настройках: на телефоне можно посмотреть и отправить журнал работы почтой или в мессенджере, на ТВ он сохраняется файлом. Ключи, почта и адреса домашней сети в нём скрыты, само приложение ничего не отправляет.</li><li>на главной странице ТВ рядом с адресом пульта с телефона показывается QR-код: наведите камеру, и пульт откроется.</li><li>страница пульта в цветах выбранной схемы. … все изменения: https://baikaltv.github.io/changelog/</li></ul></article>
     <article class="rel rc" id="v1.2.0-build112" data-kind="rc" data-version="1.2.0" data-code="112" data-codes="112" data-date="2026-12-20"><header><h2>1.2.0</h2> <span class="badge">тестовая</span> <span class="build">сборка 112</span> <time datetime="2026-12-20">20 декабря 2026</time></header><ul><li>«Отправить журнал» в настройках: на телефоне можно посмотреть и отправить журнал работы почтой или в мессенджере, на ТВ он сохраняется файлом. Ключи, почта и адреса домашней сети в нём скрыты, само приложение ничего не отправляет.</li><li>на главной странице ТВ рядом с адресом пульта с телефона показывается QR-код: наведите камеру, и пульт откроется.</li><li>страница пульта в цветах выбранной схемы. … все изменения: https://baikaltv.github.io/changelog/</li></ul></article>
     <article class="rel rc" id="v1.1.1-build111" data-kind="rc" data-version="1.1.1" data-code="111" data-codes="111" data-date="2026-12-20"><header><h2>1.1.1</h2> <span class="badge">тестовая</span> <span class="build">сборка 111</span> <time datetime="2026-12-20">20 декабря 2026</time></header><ul><li>«Отправить журнал» в настройках: на телефоне можно посмотреть и отправить журнал работы почтой или в мессенджере, на ТВ он сохраняется файлом. Ключи, почта и адреса домашней сети в нём скрыты, само приложение ничего не отправляет.</li><li>на главной странице ТВ рядом с адресом пульта с телефона показывается QR-код: наведите камеру, и пульт откроется.</li><li>страница пульта в цветах выбранной схемы. … все изменения: https://baikaltv.github.io/changelog/</li></ul></article>
